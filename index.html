@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salgados do Maykão</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --laranja: #ff6a00;
+      --laranja-claro: #ff8c38;
+      --laranja-escuro: #cc5200;
+      --preto: #080808;
+      --preto-card: #111111;
+      --preto-section: #0d0d0d;
+      --cinza: #aaaaaa;
+      --branco: #f5f0eb;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--preto);
+      color: var(--branco);
+      overflow-x: hidden;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 6vw;
+      background: rgba(8,8,8,0.85);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid rgba(255,106,0,0.15);
+    }
+
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--laranja);
+      letter-spacing: 0.02em;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--cinza);
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 500;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      transition: color 0.25s;
+    }
+
+    .nav-links a:hover { color: var(--laranja); }
+
+    .nav-cta {
+      background: var(--laranja);
+      color: #000 !important;
+      padding: 9px 20px;
+      border-radius: 50px;
+      font-weight: 600 !important;
+      transition: background 0.25s !important;
+    }
+
+    .nav-cta:hover { background: var(--laranja-claro) !important; color: #000 !important; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 140px 6vw 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 70% 60% at 50% 40%, rgba(255,106,0,0.13) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 40% at 80% 80%, rgba(255,106,0,0.07) 0%, transparent 60%);
+    }
+
+    /* grain texture */
+    .hero-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      opacity: 0.4;
+      pointer-events: none;
+    }
+
+    /* decorative ring */
+    .hero-ring {
+      position: absolute;
+      width: 620px;
+      height: 620px;
+      border: 1px solid rgba(255,106,0,0.12);
+      border-radius: 50%;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      animation: spin 30s linear infinite;
+    }
+
+    .hero-ring-2 {
+      width: 420px;
+      height: 420px;
+      border-color: rgba(255,106,0,0.08);
+      animation-duration: 20s;
+      animation-direction: reverse;
+    }
+
+    @keyframes spin { to { transform: translate(-50%, -50%) rotate(360deg); } }
+
+    .hero-content { position: relative; z-index: 2; max-width: 780px; }
+
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255,106,0,0.15);
+      border: 1px solid rgba(255,106,0,0.35);
+      color: var(--laranja);
+      font-size: 0.78rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 50px;
+      margin-bottom: 28px;
+      animation: fadeUp 0.6s ease both;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(3rem, 8vw, 6.5rem);
+      font-weight: 900;
+      line-height: 1.05;
+      color: var(--branco);
+      animation: fadeUp 0.7s 0.1s ease both;
+    }
+
+    .hero h1 span { color: var(--laranja); }
+
+    .hero-sub {
+      margin-top: 22px;
+      font-size: 1.1rem;
+      color: var(--cinza);
+      max-width: 520px;
+      margin-inline: auto;
+      line-height: 1.7;
+      animation: fadeUp 0.7s 0.2s ease both;
+    }
+
+    .hero-btns {
+      margin-top: 40px;
+      display: flex;
+      gap: 14px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.3s ease both;
+    }
+
+    .btn-primary {
+      background: var(--laranja);
+      color: #000;
+      padding: 15px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: 0.02em;
+      transition: background 0.25s, transform 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover { background: var(--laranja-claro); transform: translateY(-2px); }
+
+    .btn-secondary {
+      background: transparent;
+      border: 1px solid rgba(255,106,0,0.45);
+      color: var(--laranja);
+      padding: 15px 30px;
+      border-radius: 50px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: background 0.25s, transform 0.2s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-secondary:hover { background: rgba(255,106,0,0.08); transform: translateY(-2px); }
+
+    .hero-stats {
+      margin-top: 64px;
+      display: flex;
+      gap: 48px;
+      justify-content: center;
+      flex-wrap: wrap;
+      animation: fadeUp 0.7s 0.45s ease both;
+    }
+
+    .stat { text-align: center; }
+
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 900;
+      color: var(--laranja);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--cinza);
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 4px;
+    }
+
+    .stat-divider {
+      width: 1px;
+      background: rgba(255,255,255,0.1);
+      align-self: stretch;
+    }
+
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* ── SOBRE ── */
+    .sobre {
+      padding: 110px 6vw;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .sobre-label {
+      font-size: 0.78rem;
+      color: var(--laranja);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 16px;
+    }
+
+    .sobre h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 700;
+      line-height: 1.2;
+      margin-bottom: 22px;
+    }
+
+    .sobre p {
+      color: var(--cinza);
+      line-height: 1.8;
+      font-size: 1rem;
+      margin-bottom: 16px;
+    }
+
+    .sobre-visual {
+      position: relative;
+    }
+
+    .sobre-box {
+      background: var(--preto-card);
+      border: 1px solid rgba(255,106,0,0.2);
+      border-radius: 20px;
+      padding: 48px 40px;
+      text-align: center;
+    }
+
+    .sobre-icon {
+      font-size: 3.5rem;
+      margin-bottom: 18px;
+      display: block;
+    }
+
+    .sobre-box h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.5rem;
+      color: var(--laranja);
+      margin-bottom: 12px;
+    }
+
+    .sobre-box p { color: var(--cinza); font-size: 0.95rem; line-height: 1.7; }
+
+    .sobre-accent {
+      position: absolute;
+      width: 200px;
+      height: 200px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255,106,0,0.18) 0%, transparent 70%);
+      top: -40px;
+      right: -40px;
+      pointer-events: none;
+    }
+
+    /* ── PRODUTOS ── */
+    .produtos-section {
+      padding: 110px 6vw;
+      background: var(--preto-section);
+      text-align: center;
+    }
+
+    .section-label {
+      font-size: 0.78rem;
+      color: var(--laranja);
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+    }
+
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3rem);
+      margin-bottom: 14px;
+    }
+
+    .section-sub {
+      color: var(--cinza);
+      max-width: 520px;
+      margin: 0 auto 56px;
+      line-height: 1.7;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 22px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .card {
+      background: var(--preto-card);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 18px;
+      padding: 38px 28px;
+      text-align: left;
+      transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,106,0,0.06) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s;
+      border-radius: 18px;
+    }
+
+    .card:hover { transform: translateY(-6px); border-color: rgba(255,106,0,0.45); box-shadow: 0 20px 60px rgba(255,106,0,0.12); }
+    .card:hover::before { opacity: 1; }
+
+    .card-emoji { font-size: 2.4rem; margin-bottom: 18px; display: block; }
+
+    .card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.2rem;
+      color: var(--branco);
+      margin-bottom: 10px;
+    }
+
+    .card p { color: var(--cinza); font-size: 0.9rem; line-height: 1.65; }
+
+    /* ── B2B ── */
+    .b2b-section {
+      padding: 110px 6vw;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .b2b-inner {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .b2b-text .section-label,
+    .b2b-text .section-title { text-align: left; }
+
+    .b2b-text p {
+      color: var(--cinza);
+      line-height: 1.8;
+      margin-bottom: 28px;
+    }
+
+    .b2b-features {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .b2b-feat {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      background: var(--preto-card);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      padding: 22px 24px;
+      transition: border-color 0.25s;
+    }
+
+    .b2b-feat:hover { border-color: rgba(255,106,0,0.35); }
+
+    .b2b-feat-icon {
+      font-size: 1.6rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .b2b-feat h4 {
+      font-size: 1rem;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: var(--branco);
+    }
+
+    .b2b-feat p { color: var(--cinza); font-size: 0.88rem; line-height: 1.6; margin: 0; }
+
+    /* ── EVENTOS ── */
+    .eventos-section {
+      padding: 110px 6vw;
+      background: var(--preto-section);
+      text-align: center;
+    }
+
+    .eventos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 18px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .evento-card {
+      background: var(--preto-card);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 14px;
+      padding: 30px 22px;
+      transition: border-color 0.25s, transform 0.25s;
+    }
+
+    .evento-card:hover { border-color: rgba(255,106,0,0.4); transform: translateY(-4px); }
+    .evento-card .card-emoji { margin-bottom: 12px; }
+    .evento-card h4 { font-size: 0.95rem; font-weight: 600; color: var(--branco); }
+
+    /* ── DELIVERY ── */
+    .delivery-section {
+      padding: 110px 6vw;
+      text-align: center;
+    }
+
+    .delivery-cards {
+      display: flex;
+      gap: 22px;
+      justify-content: center;
+      flex-wrap: wrap;
+      margin-top: 0;
+    }
+
+    .delivery-card {
+      background: var(--preto-card);
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 18px;
+      padding: 36px 40px;
+      width: 280px;
+      transition: transform 0.25s, border-color 0.25s;
+    }
+
+    .delivery-card:hover { transform: translateY(-5px); border-color: rgba(255,106,0,0.35); }
+
+    .delivery-card .plat-icon { font-size: 2.8rem; margin-bottom: 14px; }
+
+    .delivery-card h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.3rem;
+      color: var(--branco);
+      margin-bottom: 8px;
+    }
+
+    .delivery-card p { color: var(--cinza); font-size: 0.88rem; margin-bottom: 20px; line-height: 1.6; }
+
+    .delivery-link {
+      display: inline-block;
+      color: var(--laranja);
+      font-weight: 600;
+      font-size: 0.9rem;
+      text-decoration: none;
+      border: 1px solid rgba(255,106,0,0.4);
+      padding: 9px 22px;
+      border-radius: 50px;
+      transition: background 0.25s;
+    }
+
+    .delivery-link:hover { background: rgba(255,106,0,0.1); }
+
+    .delivery-tag {
+      display: inline-block;
+      color: var(--cinza);
+      font-size: 0.82rem;
+      border: 1px solid rgba(255,255,255,0.1);
+      padding: 7px 18px;
+      border-radius: 50px;
+    }
+
+    /* ── CTA FINAL ── */
+    .cta-section {
+      padding: 110px 6vw;
+      background: var(--preto-section);
+      text-align: center;
+    }
+
+    .cta-inner {
+      max-width: 680px;
+      margin: 0 auto;
+    }
+
+    .cta-inner h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.2rem, 5vw, 3.5rem);
+      margin-bottom: 18px;
+      line-height: 1.15;
+    }
+
+    .cta-inner h2 span { color: var(--laranja); }
+
+    .cta-inner p { color: var(--cinza); margin-bottom: 38px; font-size: 1rem; line-height: 1.7; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #000;
+      padding: 36px 6vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+      border-top: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .footer-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.1rem;
+      color: var(--laranja);
+    }
+
+    .footer-copy { color: #555; font-size: 0.82rem; }
+
+    .footer-links { display: flex; gap: 24px; }
+
+    .footer-links a {
+      color: #555;
+      text-decoration: none;
+      font-size: 0.82rem;
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--laranja); }
+
+    /* ── WHATSAPP FLOAT ── */
+    .wa-float {
+      position: fixed;
+      bottom: 36px;
+      right: 36px;
+      width: 58px;
+      height: 58px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 24px rgba(37,211,102,0.4);
+      z-index: 999;
+      text-decoration: none;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .wa-float:hover { transform: scale(1.1); box-shadow: 0 8px 32px rgba(37,211,102,0.5); }
+
+    .wa-float svg { width: 28px; height: 28px; fill: white; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+      .sobre { grid-template-columns: 1fr; gap: 48px; }
+      .b2b-inner { grid-template-columns: 1fr; gap: 48px; }
+      .hero-stats .stat-divider { display: none; }
+      footer { flex-direction: column; text-align: center; }
+      .footer-links { justify-content: center; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">Salgados do Maykão</div>
+    <ul class="nav-links">
+      <li><a href="#sobre">Nossa história</a></li>
+      <li><a href="#produtos">Cardápio</a></li>
+      <li><a href="#empresas">Empresas</a></li>
+      <li><a href="#delivery">Delivery</a></li>
+      <li><a href="https://wa.me/5511996034703?text=Olá!%20Gostaria%20de%20fazer%20um%20pedido!" target="_blank" class="nav-cta">Pedir agora</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-bg"></div>
+    <div class="hero-ring"></div>
+    <div class="hero-ring hero-ring-2"></div>
+
+    <div class="hero-content">
+      <div class="hero-badge"> Desde 2015 · Osasco, Carapicuíba & Região</div>
+      <h1>Salgados <span>bons</span><br>é nosso compromisso!</h1>
+      <p class="hero-sub">Fábrica de salgados para eventos, empresas e delivery. <br>Fritos na hora ou congelados.</p>
+
+      <div class="hero-btns">
+        <a href="https://wa.me/5511996034703?text=Olá!%20Gostaria%20de%20solicitar%20um%20orçamento!" target="_blank" class="btn-primary">
+        Solicitar orçamento
+        </a>
+        <a href="#produtos" class="btn-secondary">Ver cardápio →</a>
+      </div>
+
+      <div class="hero-stats">
+        <div class="stat">
+          <div class="stat-num">+10</div>
+          <div class="stat-label">Anos de experiência</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-num">4</div>
+          <div class="stat-label">Sabores exclusivos</div>
+        </div>
+        <div class="stat-divider"></div>
+        <div class="stat">
+          <div class="stat-num">B2B</div>
+          <div class="stat-label">Atendemos empresas</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="sobre">
+      <div class="sobre-text">
+        <div class="sobre-label">Nossa história</div>
+        <h2>Feito com qualidade desde <span style="color:var(--laranja)">2015</span></h2>
+        <p>Começei pequeno, com muito tempero caseiro e vontade de fazer diferente. Ao longo dos anos, cresci atendendo festas, eventos e empresas na região de Osasco e Carapicuíba.</p>
+        <p>Hoje expandi para o mercado B2B sem abrir mão do que sempre me definiu: <strong style="color:var(--branco)">sabor real e padrão em cada salgado</strong>.</p>
+        <a href="https://wa.me/5511996034703?text=Olá!%20Quero%20conhecer%20mais%20sobre%20vocês!" target="_blank" class="btn-secondary" style="margin-top:8px; display:inline-flex;">
+          Falar conosco →
+        </a>
+      </div>
+
+      <div class="sobre-visual">
+        <div class="sobre-accent"></div>
+        <div class="sobre-box">
+          <span class="sobre-icon">🤌</span>
+          <h3>Sabores de verdade</h3>
+          <p>Cada salgado é feito com ingredientes selecionados, tempero próprio e o compromisso de melhorar a cada dia.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUTOS -->
+  <section id="produtos" class="produtos-section">
+    <div class="section-label">Cardápio</div>
+    <h2 class="section-title">Nossos salgados</h2>
+    <p class="section-sub">Crocantes por fora, recheados por dentro. Escolha o seu favorito ou monte um combo.</p>
+
+    <div class="cards-grid">
+      <div class="card">
+        <h3>Coxinha de Frango</h3>
+        <p>Recheio cremoso de frango desfiado.</p>
+      </div>
+
+      <div class="card">
+        <h3>Risole Presunto & Queijo</h3>
+        <p>Recheio cremoso de presunto e queijo.</p>
+      </div>
+
+      <div class="card">
+        <h3>Kibe</h3>
+        <p>Massa de trigo e carne bem temperada.</p>
+      </div>
+
+      <div class="card">
+        <h3>Bolinho de Queijo</h3>
+        <p>Recheio cremoso de queijo.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- B2B -->
+  <section id="empresas">
+    <div class="b2b-section">
+      <div class="b2b-inner">
+        <div class="b2b-text">
+          <div class="section-label">Para empresas</div>
+          <h2 class="section-title">Fornecimento para empresas</h2>
+          <p>Atendemos buffets, bares, lanchonetes e eventos corporativos com fornecimento de salgados fritos ou congelados, ideais para revenda ou consumo interno.</p>
+          <p>Entre em contato e descubra as condições especiais para clientes recorrentes.</p>
+          <a href="https://wa.me/5511996034703?text=Olá!%20Tenho%20interesse%20em%20fornecimento%20para%20empresa." target="_blank" class="btn-primary">
+            Quero ser parceiro
+          </a>
+        </div>
+
+        <div class="b2b-features">
+          <div class="b2b-feat">
+            <div class="b2b-feat-icon">⚡</div>
+            <div>
+              <h4>Alta capacidade produtiva</h4>
+              <p>Atendemos grandes pedidos sob demanda, com entrega no prazo combinado.</p>
+            </div>
+          </div>
+
+          <div class="b2b-feat">
+            <div class="b2b-feat-icon">✅</div>
+            <div>
+              <h4>Padrão de qualidade garantido</h4>
+              <p>Salgados uniformes em tamanho, peso e sabor — lote após lote.</p>
+            </div>
+          </div>
+
+          <div class="b2b-feat">
+            <div class="b2b-feat-icon">🤝</div>
+            <div>
+              <h4>Condições especiais para parceiros</h4>
+              <p>Descontos progressivos e condições diferenciadas para clientes frequentes.</p>
+            </div>
+          </div>
+
+          <div class="b2b-feat">
+            <div class="b2b-feat-icon">❄️</div>
+            <div>
+              <h4>Fritos ou congelados</h4>
+              <p>Entregamos prontos para servir ou congelados para você fritar na hora.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- EVENTOS -->
+  <section class="eventos-section">
+    <div class="section-label">Eventos & Encomendas</div>
+    <h2 class="section-title">Para toda ocasião</h2>
+    <p class="section-sub">Combos personalizados para festas, aniversários e eventos corporativos. Fale conosco e montamos o pacote ideal.</p>
+
+    <div class="eventos-grid">
+      <div class="evento-card">
+        <span class="card-emoji">🎂</span>
+        <h4>Aniversários</h4>
+      </div>
+      <div class="evento-card">
+        <span class="card-emoji">🏢</span>
+        <h4>Eventos corporativos</h4>
+      </div>
+      <div class="evento-card">
+        <span class="card-emoji">🎉</span>
+        <h4>Festas em geral</h4>
+      </div>
+      <div class="evento-card">
+        <span class="card-emoji">📦</span>
+        <h4>Encomendas avulsas</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- DELIVERY -->
+  <section id="delivery" class="delivery-section">
+    <div class="section-label">Delivery</div>
+    <h2 class="section-title">Peça pelos apps</h2>
+    <p class="section-sub" style="margin-bottom: 48px;">Disponíveis nas principais plataformas para facilitar seu pedido.</p>
+
+    <div class="delivery-cards">
+      <div class="delivery-card">
+        <div class="plat-icon">🛵</div>
+        <h3>iFood</h3>
+        <p>Peça pelo app com entrega rápida na sua casa.</p>
+        <a href="https://www.ifood.com.br/delivery/carapicuiba-sp/salgados-do-maykao-parque-jandaia/b3aae382-2c35-4a8e-8bbf-ff4ef7458400" target="_blank" class="delivery-link">
+          Acessar iFood →
+        </a>
+      </div>
+
+      <div class="delivery-card">
+        <div class="plat-icon">🛵</div>
+        <h3>99Food</h3>
+        <p>Também disponível na plataforma 99Food.</p>
+        <span class="delivery-tag">Em breve</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA FINAL -->
+  <section class="cta-section">
+    <div class="cta-inner">
+      <h2>Pronto para pedir seus <span>salgados</span>?</h2>
+      <p>Mande uma mensagem no WhatsApp e receba um orçamento personalizado. Atendemos Osasco, Carapicuíba e região.</p>
+      <a href="https://wa.me/5511996034703?text=Olá!%20Gostaria%20de%20fazer%20um%20pedido!" target="_blank" class="btn-primary" style="font-size:1.05rem; padding:18px 36px;">
+       Chamar no WhatsApp
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">Salgados do Maykão</div>
+    <div class="footer-copy">© 2026 · Osasco, Carapicuíba e região</div>
+    <div class="footer-links">
+      <a href="#sobre">Sobre</a>
+      <a href="#produtos">Cardápio</a>
+      <a href="#empresas">Empresas</a>
+    </div>
+  </footer>
+
+  <!-- WHATSAPP FLOAT -->
+  <a href="https://wa.me/5511996034703?text=Olá!%20Gostaria%20de%20fazer%20um%20pedido%20de%20salgados!" target="_blank" class="wa-float" title="Fale conosco no WhatsApp">
+    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+      <path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/>
+    </svg>
+  </a>
+
+</body>
+</html>
